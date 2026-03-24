@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homestay Manager Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+</head>
+<body>
+    <div id="auth-overlay" class="overlay">
+        <div class="auth-box">
+            <h2 id="auth-title">ĐĂNG NHẬP</h2>
+            <input type="tel" id="auth-phone" placeholder="Số điện thoại">
+            <input type="password" id="auth-pass" placeholder="Mật khẩu">
+            <button onclick="handleAuth()" id="auth-btn">Vào Hệ Thống</button>
+            <p id="auth-switch">Chưa có tài khoản? <a href="#" onclick="switchAuth(true)">Đăng ký</a></p>
+            <p id="auth-msg" style="color:red; margin-top:10px; font-size:14px;"></p>
+        </div>
+    </div>
+
+    <div id="main-content" class="container" style="display:none">
+        <header>
+            <h1>HOMESTAY R1-R10</h1>
+            <nav class="tabs">
+                <button class="tab-btn active" onclick="openTab('input-tab')">Nhập Liệu</button>
+                <button class="tab-btn" onclick="openTab('report-tab')">Số Liệu</button>
+                <button onclick="logout()" class="logout-btn">Thoát</button>
+            </nav>
+        </header>
+
+        <div id="input-tab" class="tab-content active">
+            <div class="card">
+                <h3>➕ Đặt Phòng Mới</h3>
+                <form id="bookingForm">
+                    <input type="hidden" id="editIndex" value="-1">
+                    <div class="form-row">
+                        <input type="text" id="guestName" placeholder="Tên khách" required>
+                        <input type="tel" id="guestPhone" placeholder="SĐT khách" required>
+                    </div>
+                    <div class="form-row">
+                        <select id="guestSource" required>
+                            <option value="">Nguồn khách</option>
+                            <option value="Page">Fanpage</option>
+                            <option value="Tiktok">Tiktok</option>
+                            <option value="Booking">Booking.com</option>
+                            <option value="Airbnb">Airbnb</option>
+                            <option value="Giới thiệu">Người quen</option>
+                        </select>
+                        <select id="roomNumber" required>
+                            <option value="">Chọn phòng</option>
+                            <script>for(let i=1;i<=10;i++) document.write(`<option value="R${i}">Phòng R${i}</option>`);</script>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="date-input">
+                            <label>Check-in</label>
+                            <input type="date" id="checkIn" required>
+                        </div>
+                        <div class="date-input">
+                            <label>Check-out</label>
+                            <input type="date" id="checkOut" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <input type="number" id="manualPrice" placeholder="Giá/đêm (Để trống = Tự tính)">
+                        <button type="submit" id="submitBtn" class="save-btn">LƯU BOOKING</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="report-tab" class="tab-content">
+            <div class="stats-grid">
+                <div class="card stat-card"><small>Doanh Thu</small><b id="totalR">0đ</b></div>
+                <div class="card stat-card"><small>Lấp Phòng</small><b id="totalO">0%</b></div>
+            </div>
+
+            <div class="charts-container">
+                <div class="card chart-item">
+                    <h4>Doanh Thu Theo Nguồn</h4>
+                    <canvas id="revenuePie"></canvas>
+                </div>
+                <div class="card chart-item">
+                    <h4>Tỉ Lệ Lấp Phòng</h4>
+                    <canvas id="occupancyPie"></canvas>
+                </div>
+            </div>
+
+            <div class="card table-card">
+                <div class="table-header">
+                    <h4>Danh Sách Khách</h4>
+                    <div class="filter-actions">
+                        <button class="filter-btn" onclick="filterToday()">Hôm Nay</button>
+                        <input type="date" id="filterSpecificDate" onchange="updateUI()">
+                        <button class="filter-btn gray" onclick="resetFilter()">Tất Cả</button>
+                    </div>
+                </div>
+                <div class="scroll-table">
+                    <table id="bookingTable">
+                        <thead>
+                            <tr>
+                                <th>Phòng</th>
+                                <th>Khách</th>
+                                <th>Thời Gian</th>
+                                <th>Tiền</th>
+                                <th>Sửa/Xoá</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
